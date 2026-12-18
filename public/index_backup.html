@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusHire | Placement Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">CP</div>
+      <div>
+        <h2>CampusHire</h2>
+        <span>Placement Portal</span>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav active" data-section="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav" data-section="students">👨‍🎓 <span>Students</span></button>
+      <button class="nav" data-section="companies">🏢 <span>Companies</span></button>
+      <button class="nav" data-section="applications">📋 <span>Applications</span></button>
+      <button class="nav" data-section="exam">📝 <span>Online Exam</span></button>
+      <button class="nav" data-section="offers">🎓 <span>Offers</span></button>
+    </nav>
+
+    
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- Header -->
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">STUDENT PLACEMENT MANAGEMENT</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+
+      <div class="officer">
+        <div class="avatar">K</div>
+        <div>
+          <b>Placement Officer</b>
+          <small>Karthik.B</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="section active-section">
+
+      <div class="hero">
+        <div>
+          <span class="pill">2026-27 CAMPUS DRIVE</span>
+          <h2>Manage placements in one place.</h2>
+          <p>
+            Track student eligibility, applications, online exams,
+            offers and accepted jobs.
+          </p>
+        </div>
+        <div class="hero-icon">🎓</div>
+      </div>
+
+      <!-- Dashboard Statistics -->
+      <div class="stats">
+        <div class="stat">
+          <span>Students</span>
+          <strong id="statStudents">0</strong>
+        </div>
+
+        <div class="stat">
+          <span>Open Companies</span>
+          <strong id="statCompanies">0</strong>
+        </div>
+
+        <div class="stat">
+          <span>Offers</span>
+          <strong id="statOffers">0</strong>
+        </div>
+
+        <div class="stat">
+          <span>Accepted</span>
+          <strong id="statAccepted">0</strong>
+        </div>
+      </div>
+
+      <!-- Placement Analytics -->
+      <div class="analytics-section">
+        <div class="section-head">
+          <div>
+            <h2>Placement Analytics</h2>
+            <p>Live statistics based on student placement records.</p>
+          </div>
+        </div>
+
+        <div id="placementAnalytics" class="analytics-grid"></div>
+      </div>
+
+      <!-- Workflow and Business Rules -->
+      <div class="grid2">
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Placement workflow</h3>
+          </div>
+
+          <div class="flow">
+            <div><b>01</b><span>Check eligibility</span></div>
+            <i>→</i>
+            <div><b>02</b><span>Apply</span></div>
+            <i>→</i>
+            <div><b>03</b><span>Online exam</span></div>
+            <i>→</i>
+            <div><b>04</b><span>&gt;70% = Offer</span></div>
+            <i>→</i>
+            <div><b>05</b><span>Accept</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Business rule</h3>
+          </div>
+
+          <div class="rule">
+            <strong>Exam pass threshold</strong>
+            <span>
+              Score must be <b>above 70%</b> to generate a job offer.
+            </span>
+          </div>
+
+          <div class="rule">
+            <strong>Final status</strong>
+            <span>
+              If the student accepts, status becomes <b>Accepted</b>.
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="dashboardResult" class="result"></div>
+    </section>
+
+    <!-- Students -->
+    <section id="students" class="section">
+
+      <div class="section-head">
+        <div>
+          <h2>Student Details</h2>
+          <p>Students who can participate in campus placements.</p>
+        </div>
+
+        <button class="primary" onclick="openStudentInfo()">
+          + Student details
+        </button>
+      </div>
+
+      <!-- Student Search and Filters -->
+      <div class="student-filters">
+
+        <input
+          id="studentSearch"
+          type="search"
+          placeholder="Search by name or roll number">
+
+        <select id="departmentFilter">
+          <option value="">All Departments</option>
+        </select>
+
+        <select id="statusFilter">
+          <option value="">All Statuses</option>
+          <option value="Not Applied">Not Applied</option>
+          <option value="Exam Eligible">Exam Eligible</option>
+          <option value="Offered">Offered</option>
+          <option value="Accepted">Accepted</option>
+          <option value="Exam Failed">Exam Failed</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+
+        <select id="cgpaSort">
+          <option value="">Default Order</option>
+          <option value="high">Highest CGPA first</option>
+          <option value="low">Lowest CGPA first</option>
+        </select>
+
+      </div>
+
+      <div class="card table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Student</th>
+              <th>Department</th>
+              <th>CGPA</th>
+              <th>Backlogs</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Companies -->
+    <section id="companies" class="section">
+
+      <div class="section-head">
+        <div>
+          <h2>Companies &amp; Jobs</h2>
+          <p>Eligibility requirements and open roles.</p>
+        </div>
+
+        <button class="primary" onclick="openModal('companyModal')">
+          + Add Company
+        </button>
+      </div>
+
+      <div class="company-grid" id="companyGrid"></div>
+    </section>
+
+    <!-- Applications -->
+    <section id="applications" class="section">
+
+      <div class="section-head">
+        <div>
+          <h2>Apply for a Job</h2>
+          <p>
+            The system checks CGPA and backlog eligibility before
+            allowing an application.
+          </p>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <div class="form-grid">
+
+          <label for="applyStudent">
+            Student
+            <select id="applyStudent"></select>
+          </label>
+
+          <label for="applyCompany">
+            Company
+            <select id="applyCompany"></select>
+          </label>
+
+        </div>
+
+        <button class="primary" type="button" onclick="applyJob()">
+          Check Eligibility &amp; Apply
+        </button>
+
+        <div id="applyResult" class="result"></div>
+      </div>
+    </section>
+
+    <!-- Online Placement Exam -->
+    
+<section id="exam" class="section">
+
+  <div class="section-head">
+    <div>
+      <h2>Online Placement Exam</h2>
+      <p>15 MCQs (60 marks) + 1 coding question (40 marks).</p>
+    </div>
+  </div>
+
+  <!-- Exam Instructions -->
+  <div class="card form-card" id="examInstructions">
+
+    <h3>Exam Instructions</h3>
+
+    <ul class="exam-instructions-list">
+      <li>Total questions: 16 (15 MCQs + 1 coding question).</li>
+      <li>Total marks: 100.</li>
+      <li>MCQ section: 60 marks (4 marks per question).</li>
+      <li>Coding section: 40 marks.</li>
+      <li>Exam duration: 45 minutes.</li>
+      <li>Choose one programming language for the coding question.</li>
+      <li>Submit your exam before the timer reaches zero.</li>
+      <li>You need more than 70 marks to qualify for an offer.</li>
+    </ul>
+
+    <label for="examStudent">
+      Select Eligible Student
+      <select id="examStudent"></select>
+    </label>
+
+    <button class="primary" type="button" onclick="startExam()">
+      Start Exam
+    </button>
+
+  </div>
+
+  <!-- Exam Workspace -->
+  <div id="examWorkspace" style="display:none;">
+
+    <div class="card exam-timer-card">
+      <span>Time Remaining</span>
+      <h2 id="examTimer">30:00</h2>
+    </div>
+
+    <div class="card form-card">
+
+      <h3>Section A: Multiple Choice Questions</h3>
+      <p>15 questions – 60 marks</p>
+
+      <div id="mcqQuestions"></div>
+
+    </div>
+
+    <div class="card form-card">
+
+      <h3>Section B: Coding Question</h3>
+      <p>1 question – 40 marks</p>
+
+      <label for="codingLanguage">
+        Select Programming Language
+        <select id="codingLanguage">
+  <option value="71">Python</option>
+  <option value="62">Java</option>
+  <option value="50">C</option>
+  <option value="54">C++</option>
+</select>
+      </label>
+
+      <div id="codingQuestion"></div>
+
+      <div id="codingTestResults"></div>
+
+    </div>
+
+    <button
+      class="primary"
+      type="button"
+      id="submitExamButton"
+      onclick="submitMCQExam()">
+      Submit Exam
+    </button>
+
+  </div>
+
+  <!-- Exam Result -->
+  <div id="examResult" class="result"></div>
+
+</section>
+
+    <!-- Offers -->
+    <section id="offers" class="section">
+
+      <div class="section-head">
+        <div>
+          <h2>Job Offers</h2>
+          <p>
+            Students scoring above 70% can accept or reject their offer.
+          </p>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Score</th>
+              <th>Package</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="offersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Add Company Modal -->
+<div class="modal" id="companyModal">
+
+  <div class="modal-box">
+
+    <button
+      class="close"
+      type="button"
+      onclick="closeModal('companyModal')">
+      ×
+    </button>
+
+    <h2>Add Company</h2>
+
+    <div class="form-grid">
+
+      <label for="cName">
+        Company Name
+        <input id="cName" type="text" required>
+      </label>
+
+      <label for="cRole">
+        Job Role
+        <input id="cRole" type="text" required>
+      </label>
+
+      <label for="cPackage">
+        Package (LPA)
+        <input id="cPackage" type="number" min="0" step="0.1" required>
+      </label>
+
+      <label for="cCgpa">
+        Minimum CGPA
+        <input id="cCgpa" type="number" min="0" max="10" step="0.1" required>
+      </label>
+
+      <label for="cBacklogs">
+        Maximum Backlogs
+        <input id="cBacklogs" type="number" min="0" step="1" required>
+      </label>
+
+<label for="cLogo">
+  Company Logo URL
+  <input
+    id="cLogo"
+    type="url"
+    placeholder="https://example.com/logo.png">
+</label>
+
+<label for="cDescription">
+  Job Description
+  <textarea
+    id="cDescription"
+    rows="4"
+    placeholder="Describe the job responsibilities and role..."></textarea>
+</label>
+
+<label for="cDeadline">
+  Application Deadline
+  <input id="cDeadline" type="date">
+</label>
+
+<label for="cSkills">
+  Required Skills
+  <input
+    id="cSkills"
+    type="text"
+    placeholder="Java, SQL, DSA, Python">
+</label>
+
+
+    </div>
+
+    <button class="primary" type="button" onclick="addCompany()">
+      Save Company
+    </button>
+
+    <div id="companyResult" class="result"></div>
+
+  </div>
+</div>
+
+<!-- Application JavaScript -->
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,404 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#718096;--line:#e5e9f1;--primary:#5b4bdb;--primary2:#7b6bea;--green:#16835b;--red:#c43d52;--shadow:0 12px 35px rgba(34,39,70,.07)}*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#171b2d;color:#fff;padding:24px 16px;position:fixed;inset:0 auto 0 0}.brand{display:flex;gap:12px;align-items:center;padding:4px 10px 30px}.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#8275ef,#5547d1);display:grid;place-items:center;font-weight:700}.brand h2{font:700 18px 'Space Grotesk';margin:0}.brand span{font-size:11px;color:#aeb5cc}.nav{width:100%;border:0;background:none;color:#aeb5cc;padding:13px 14px;border-radius:11px;text-align:left;display:flex;gap:12px;align-items:center;margin:4px 0;cursor:pointer}.nav:hover,.nav.active{background:#2b2f48;color:#fff}.side-note{position:absolute;bottom:25px;left:25px;right:25px;background:#222740;border:1px solid #353a55;padding:14px;border-radius:12px;color:#aeb5cc;font-size:12px;line-height:1.6}.side-note strong{color:#fff}.main{margin-left:245px;width:calc(100% - 245px);padding:28px 40px 60px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--primary);font-weight:700;margin:0 0 5px}.topbar h1{font:700 30px 'Space Grotesk';margin:0}.officer{display:flex;gap:10px;align-items:center}.avatar{width:40px;height:40px;border-radius:50%;background:#e9e7ff;color:var(--primary);display:grid;place-items:center;font-weight:700}.officer b,.officer small{display:block}.officer small{color:var(--muted);font-size:12px;margin-top:2px}.section{display:none}.active-section{display:block}.hero{background:linear-gradient(110deg,#5b4bdb,#8173ed);border-radius:22px;color:#fff;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow)}.hero h2{font:700 30px 'Space Grotesk';margin:12px 0 7px}.hero p{margin:0;color:#e7e4ff}.pill{font-size:10px;font-weight:700;letter-spacing:1.2px;background:#ffffff22;padding:7px 10px;border-radius:20px}.hero-icon{font-size:74px;opacity:.9}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:18px 0}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:19px}.stat span{font-size:13px;color:var(--muted)}.stat strong{display:block;font:700 27px 'Space Grotesk';margin-top:6px}.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.card{padding:21px}.card-head{display:flex;justify-content:space-between;align-items:center}.card h3{margin:0;font:600 17px 'Space Grotesk'}.flow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:28px}.flow div{display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center;font-size:11px;color:var(--muted)}.flow b{width:35px;height:35px;border-radius:10px;background:#eeeaff;color:var(--primary);display:grid;place-items:center}.flow i{color:#b5b9c6;font-style:normal}.rule{padding:12px 0;border-bottom:1px solid var(--line)}.rule:last-child{border:0}.rule strong,.rule span{display:block}.rule span{font-size:13px;color:var(--muted);margin-top:4px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.section-head h2{font:700 25px 'Space Grotesk';margin:0 0 5px}.section-head p{margin:0;color:var(--muted);font-size:13px}.primary{border:0;background:var(--primary);color:#fff;padding:11px 16px;border-radius:10px;cursor:pointer;font-weight:600}.primary:hover{background:var(--primary2)}.table-card{padding:0;overflow:hidden}.table-card table{width:100%;border-collapse:collapse}.table-card th,.table-card td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}.table-card th{background:#fafbfe;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}.badge{display:inline-block;padding:6px 9px;border-radius:20px;font-size:11px;font-weight:600;background:#eef1f7;color:#596477}.badge.green{background:#e5f6ef;color:var(--green)}.badge.red{background:#fdecef;color:var(--red)}.company-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.company{padding:20px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.company .co-logo{width:43px;height:43px;border-radius:12px;background:#eeecff;color:var(--primary);display:grid;place-items:center;font-weight:700;margin-bottom:17px}.company h3{margin:0 0 4px;font:600 17px 'Space Grotesk'}.company .role{color:var(--muted);font-size:13px}.package{font:700 23px 'Space Grotesk';margin:18px 0}.package small{font:400 11px;color:var(--muted)}.criteria{display:flex;gap:8px;flex-wrap:wrap}.criteria span{background:#f5f6fa;padding:7px 9px;border-radius:8px;font-size:11px;color:#626b7e}.form-card{max-width:850px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}.form-grid label{font-size:12px;font-weight:600;color:#5c6577}.form-grid input,.form-grid select{display:block;width:100%;margin-top:7px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink);outline:none}.form-grid input:focus,.form-grid select:focus{border-color:var(--primary)}.result{margin-top:14px;font-size:13px;padding:11px;border-radius:9px;display:none}.result.show{display:block;background:#f2f0ff;color:#4b3cc2}.result.error{display:block;background:#fff0f2;color:var(--red)}.action-btn{border:0;background:#eae8ff;color:#5142cc;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:700;cursor:pointer;margin-right:5px}.action-btn.reject{background:#fdecef;color:var(--red)}.modal{display:none;position:fixed;inset:0;background:#111528aa;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{background:#fff;width:min(650px,100%);border-radius:18px;padding:25px;position:relative}.modal-box h2{font:700 23px 'Space Grotesk';margin-top:0}.close{position:absolute;right:16px;top:12px;border:0;background:none;font-size:28px;color:#7a8291;cursor:pointer}@media(max-width:900px){.sidebar{width:75px}.brand div:not(.logo),.nav span,.side-note{display:none}.main{margin-left:75px;width:calc(100% - 75px);padding:20px}.company-grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.flow{flex-wrap:wrap}.stats{grid-template-columns:1fr 1fr}}@media(max-width:600px){.main{padding:15px}.company-grid,.form-grid{grid-template-columns:1fr}.topbar .officer{display:none}.hero h2{font-size:23px}.hero-icon{display:none}.table-card{overflow-x:auto}.table-card table{min-width:700px}}
+
+/* ==================================
+   CAMPUSHIRE - UI IMPROVEMENTS
+================================== */
+
+/* Better typography and transitions */
+button, input, select, textarea {
+  transition: all 0.2s ease;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(91, 75, 219, 0.2);
+  outline-offset: 2px;
+}
+
+/* Dashboard cards */
+.stat {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(34,39,70,.12);
+}
+
+/* Table improvements */
+.table-card tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table-card tbody tr:hover {
+  background: #f5f4ff;
+}
+
+.table-card td {
+  vertical-align: middle;
+}
+
+/* Student and company section */
+.company {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.company:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(34,39,70,.12);
+}
+
+/* Form improvements */
+.form-card label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea,
+#examStudent {
+  border: 1px solid #dce1ed;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+  color: #172033;
+  width: 100%;
+  margin-top: 7px;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus,
+#examStudent:focus {
+  border-color: #5b4bdb;
+  box-shadow: 0 0 0 3px rgba(91,75,219,.10);
+  outline: none;
+}
+
+/* Online exam questions */
+.mcq-question {
+  background: #fff;
+  border: 1px solid #e5e9f1 !important;
+  border-radius: 14px !important;
+  padding: 20px !important;
+  margin: 16px 0 !important;
+  transition: border-color 0.2s ease;
+}
+
+.mcq-question:hover {
+  border-color: #a59af0 !important;
+}
+
+.mcq-question label {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.mcq-question label:hover {
+  background: #f5f4ff;
+}
+
+.mcq-question input[type="radio"] {
+  width: auto;
+  accent-color: #5b4bdb;
+}
+
+/* Coding editor */
+#codingAnswer {
+  width: 100%;
+  min-height: 230px;
+  background: #171b2d;
+  color: #e5e7eb;
+  border: 1px solid #353a55;
+  border-radius: 12px;
+  padding: 16px;
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+  margin: 10px 0 18px;
+}
+
+#codingAnswer:focus {
+  border-color: #8275ef;
+  outline: none;
+}
+
+/* Better buttons */
+.primary {
+  box-shadow: 0 4px 12px rgba(91,75,219,.18);
+}
+
+.primary:active {
+  transform: scale(.98);
+}
+
+/* Mobile improvements */
+@media (max-width: 600px) {
+  .sidebar {
+    width: 65px;
+    padding: 15px 8px;
+  }
+
+  .main {
+    margin-left: 65px;
+    width: calc(100% - 65px);
+    padding: 14px;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .stats {
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 14px;
+  }
+
+  .stat strong {
+    font-size: 22px;
+  }
+
+  .hero {
+    padding: 22px;
+  }
+
+  .table-card {
+    overflow-x: auto;
+  }
+}
+
+/* ===== Placement Analytics Design ===== */
+
+.analytics-section {
+  margin-top: 22px;
+  margin-bottom: 24px;
+}
+
+.analytics-section .section-head {
+  margin-bottom: 16px;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.analytics-grid > div {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(25, 35, 60, 0.06);
+  min-width: 0;
+}
+
+.analytics-grid h3 {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.analytics-grid strong {
+  display: block;
+  color: #192238;
+  font-size: 27px;
+  font-weight: 750;
+  margin-bottom: 8px;
+}
+
+.analytics-grid p,
+.analytics-grid span {
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.progress-track {
+  height: 8px;
+  background: #e9eaf5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5946e8, #8975f5);
+  border-radius: 20px;
+}
+
+@media (max-width: 1000px) {
+  .analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Online Exam Improvements */
+
+.exam-instructions-list {
+  padding-left: 22px;
+  margin: 18px 0;
+  line-height: 2;
+  color: #64748b;
+}
+
+.exam-timer-card {
+  margin-bottom: 20px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exam-timer-card span {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.exam-timer-card h2 {
+  color: #5946e8;
+  font-size: 30px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.exam-timer-card.timer-warning h2 {
+  color: #dc2626;
+}
+
+#examWorkspace > .card {
+  margin-bottom: 20px;
+}
+
+#codingLanguage {
+  margin-top: 8px;
+}
+
+#codingTestResults {
+  margin-top: 16px;
+}
+
+.test-case-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  margin: 8px 0;
+  background: #f8f9fc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+/* Company Management Improvements */
+
+.company-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.company-heading h3 {
+  margin: 0 0 5px;
+}
+
+.company-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f5f6fb;
+  padding: 5px;
+}
+
+.company-description {
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+.company-description b,
+.company-skills b {
+  display: block;
+  color: #192238;
+  margin-bottom: 8px;
+}
+
+.company-description p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.company-skills {
+  margin-top: 16px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skill-tag {
+  background: #ede9fe;
+  color: #5142c5;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.company-deadline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.company-deadline b {
+  color: #475569;
+}
+
+.company-deadline span {
+  color: #6254e8;
+  font-weight: 600;
+}
+
+#companyModal textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 11px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-family: inherit;
+}
